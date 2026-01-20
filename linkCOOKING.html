@@ -1,1 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura Cooking Secrets | สูตรอาหารลับซากุระ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            background-color: #0a0a0a;
+            color: #fff;
+            margin: 0;
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://img.lovepik.com/bg/20231216/street-in-an-japanese-village-full-of-trees_2494517_wh1200.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        h1, h2, h3, h4 { font-family: 'Sawarabi Mincho', serif; }
 
+        /* แถบเมนูข้าง */
+        .sidebar {
+            position: fixed; top: 0; left: -250px; width: 220px; height: 100%;
+            background-color: #111; transition: 0.3s; padding-top: 3rem; z-index: 2000;
+        }
+        .sidebar a { padding: 0.8rem 1.2rem; text-decoration: none; color: white; display: block; font-weight: bold; }
+        .sidebar a:hover { background-color: #b30000; }
+
+        .menu-toggle {
+            position: fixed; top: 1rem; left: 1rem; background-color: #b30000;
+            color: white; border: none; border-radius: 5px; padding: 0.4rem 0.8rem; cursor: pointer; z-index: 3000;
+        }
+
+        /* Hero Section */
+        .hero-banner {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-card {
+            background: rgba(20, 20, 20, 0.85);
+            border-radius: 20px;
+            border: 1px solid rgba(179, 0, 0, 0.3);
+            overflow: hidden;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .badge-red {
+            background-color: #b30000;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .btn-gold {
+            background-color: #ffc107;
+            color: #000;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Modal Styles */
+        #recipeModal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 4000; overflow-y: auto; padding: 2rem 1rem;
+        }
+        .modal-content {
+            background: #1a1a1a; max-width: 600px; margin: auto; padding: 2rem;
+            border-radius: 15px; border: 2px solid #b30000; position: relative;
+        }
+        .close-modal { position: absolute; top: 10px; right: 20px; font-size: 2rem; cursor: pointer; color: #ffc107; }
+    </style>
+</head>
+<body>
+
+    <button class="menu-toggle" onclick="toggleSidebar()">☰ MENU</button>
+    <div id="sidebar" class="sidebar">
+        <a href="#">หน้าแรก</a>
+        <a href="#recipes">สูตรอาหารทั้งหมด</a>
+        <a href="#cooling">เมนูคลายร้อน</a>
+        <a href="#">ติดต่อเรา</a>
+    </div>
+
+    <section class="hero-banner">
+        <div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4">秘伝の調理</h1>
+            <p class="text-xl md:text-2xl text-amber-500 tracking-widest uppercase">The Art of Sakura Cooking</p>
+            <div class="mt-8">
+                <a href="#recipes" class="btn-gold">เริ่มทำอาหาร</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-16">
+        
+        <div class="max-w-3xl mx-auto text-center mb-20">
+            <h2 class="text-4xl text-amber-500 mb-6">คลังสูตรลับประจำห้องครัว</h2>
+            <p class="text-gray-300 text-lg leading-relaxed">
+                รวบรวมเทคนิคและวิธีการรังสรรค์เมนูญี่ปุ่นยอดนิยม 
+                เปลี่ยนครัวที่บ้านของคุณให้กลายเป็นร้านอาหารระดับพรีเมียมด้วยสูตรที่ทำตามได้ง่ายแต่รสชาติล้ำลึก
+            </p>
+        </div>
+
+        <div id="recipes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+            
+            <div class="section-card group">
+                <div class="overflow-hidden h-56">
+                    <img src="https://res.cloudinary.com/norgesgruppen/images/c_scale,dpr_auto,f_auto,q_auto:eco,w_1600/fsl7xvt5t2vwbgcq4xmp/hjemmelaget-nigiri-sushi" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <span class="badge-red">Classic</span>
+                    <h3 class="text-2xl text-amber-400 mt-2">Nigiri Sushi</h3>
+                    <p class="text-gray-400 text-sm mt-2 mb-4">เรียนรู้เทคนิคการปั้นข้าวและเลือกเนื้อปลาให้คงความสดระดับพรีเมียม</p>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                        <span class="text-amber-500 font-medium">ความยาก: ปานกลาง</span>
+                        <button onclick="openRecipe('นิกิริซูชิ', 'ปลาแซลมอน/ทูน่า, ข้าวญี่ปุ่นปรุงรส, วาซาบิ', '1. ปั้นข้าวพอดีคำ 2. แต้มวาซาบิ 3. วางปลาด้านบนแล้วกดเบาๆ')" class="text-red-500 hover:text-amber-400 font-bold">เปิดสูตรลับ →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cooling" class="section-card group">
+                <div class="overflow-hidden h-56">
+                    <img src="https://japanesetaste.co.uk/cdn/shop/articles/Zaru_Soba_Cover-1_070d50e5-b72c-4893-af33-6f1d0f1a6bb1.jpg?v=1766642185&width=5760" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <span class="badge-red">Cooling</span>
+                    <h3 class="text-2xl text-amber-400 mt-2">Zaru Soba</h3>
+                    <p class="text-gray-400 text-sm mt-2 mb-4">สูตรซอสซึยุเย็นฉ่ำและเทคนิคการต้มเส้นโซบะให้นุ่มหนึบกำลังดี</p>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                        <span class="text-amber-500 font-medium">ความยาก: ง่าย</span>
+                        <button onclick="openRecipe('โซบะเย็น', 'เส้นโซบะ, ซอสซึยุ, ต้นหอม, วาซาบิ, สาหร่ายเส้น', '1. ต้มเส้นโซบะแล้วน็อกน้ำเย็นจัด 2. เตรียมซอสเสิร์ฟในถ้วยแยก 3. โรยสาหร่ายพร้อมทาน')" class="text-red-500 hover:text-amber-400 font-bold">เปิดสูตรลับ →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card group">
+                <div class="overflow-hidden h-56">
+                    <img src="https://thebigmansworld.com/wp-content/uploads/2023/09/kani-salad-recipe.jpg" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <span class="badge-red">Cooling</span>
+                    <h3 class="text-2xl text-amber-400 mt-2">Kani Salad</h3>
+                    <p class="text-gray-400 text-sm mt-2 mb-4">เมนูสุขภาพสดชื่น พร้อมสูตรน้ำสลัดงาญี่ปุ่นที่กลมกล่อม</p>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                        <span class="text-amber-500 font-medium">ความยาก: ง่าย</span>
+                        <button onclick="openRecipe('สลัดปูอัดไข่กุ้ง', 'ปูอัด, ผักสลัดรวม, ไข่กุ้ง, น้ำสลัดงาคั่วญี่ปุ่น', '1. แช่ผักในน้ำเย็นให้กรอบ 2. ฉีกปูอัดเป็นเส้น 3. จัดใส่ชามโรยไข่กุ้งราดน้ำสลัด')" class="text-red-500 hover:text-amber-400 font-bold">เปิดสูตรลับ →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card group">
+                <div class="overflow-hidden h-56">
+                    <img src="https://img.wongnai.com/p/1920x0/2021/11/28/467367208de440d9a1c12c882e84a680.jpg" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <span class="badge-red">Signature</span>
+                    <h3 class="text-2xl text-amber-400 mt-2">Shoyu Ramen</h3>
+                    <p class="text-gray-400 text-sm mt-2 mb-4">ความลับของน้ำซุปโชยุที่เคี่ยวจนหอมและเส้นบะหมี่ที่เข้ากัน</p>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                        <span class="text-amber-500 font-medium">ความยาก: ยาก</span>
+                        <button onclick="openRecipe('โชยุราเมน', 'เส้นราเมน, ซุปโชยุ, หมูชาชู, หน่อไม้ญี่ปุ่น', '1. ลวกเส้น 2. เตรียมซุปโชยุร้อนๆ 3. วางหมูชาชูและเครื่องเคียง')" class="text-red-500 hover:text-amber-400 font-bold">เปิดสูตรลับ →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card group">
+                <div class="overflow-hidden h-56">
+                    <img src="https://lzd-img-global.slatic.net/g/ff/kf/S35d5e77272a74a27bd226c936a82ebeev.jpg_720x720q80.jpg" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <span class="badge-red">Dessert</span>
+                    <h3 class="text-2xl text-amber-400 mt-2">Matcha Mochi</h3>
+                    <p class="text-gray-400 text-sm mt-2 mb-4">ขนมหวานเหนียวนุ่มที่ใครก็ทำได้ พร้อมเคล็ดลับการนวดแป้ง</p>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                        <span class="text-amber-500 font-medium">ความยาก: ปานกลาง</span>
+                        <button onclick="openRecipe('มัทฉะโมจิ', 'แป้งข้าวเหนียว, ผงมัทฉะ, ถั่วแดงกวน', '1. ผสมแป้งและมัทฉะนึ่งจนสุก 2. นวดจนเหนียวนุ่ม 3. ใส่ไส้ถั่วแดงแล้วปั้นกลม')" class="text-red-500 hover:text-amber-400 font-bold">เปิดสูตรลับ →</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="recipeModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeRecipe()">&times;</span>
+            <h2 id="modalTitle" class="text-3xl text-amber-500 mb-4 border-b border-red-800 pb-2"></h2>
+            <div class="mb-6">
+                <h4 class="text-red-500 text-xl mb-2">วัตถุดิบ (Ingredients):</h4>
+                <p id="modalIngredients" class="text-gray-300 leading-relaxed"></p>
+            </div>
+            <div>
+                <h4 class="text-red-500 text-xl mb-2">วิธีปรุง (Method):</h4>
+                <p id="modalSteps" class="text-gray-300 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-black/90 py-10 text-center border-t-2 border-red-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-amber-500 text-xl mb-2">SAKURA RECIPE ARCHIVE</h2>
+            <p class="text-gray-500 text-sm mb-4">คลังข้อมูลความรู้ด้านอาหารญี่ปุ่นเพื่อทุกคน</p>
+            <p class="text-gray-700 text-xs">&copy; 2025 Sakura Cooking. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.style.left = (sidebar.style.left === '0px') ? '-250px' : '0px';
+        }
+
+        function openRecipe(title, ingredients, steps) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalIngredients').innerText = ingredients;
+            document.getElementById('modalSteps').innerText = steps;
+            document.getElementById('recipeModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRecipe() {
+            document.getElementById('recipeModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('recipeModal')) {
+                closeRecipe();
+            }
+        }
+    </script>
+</body>
+</html>
